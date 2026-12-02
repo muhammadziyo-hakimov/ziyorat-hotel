@@ -1,0 +1,82 @@
+title: [[Забронировать номер — Ziyorat Luxury, Фергана || Book a room — Ziyorat Luxury, Fergana || Xona bron qilish — Ziyorat Luxury, Fargʻona]]
+desc: [[Онлайн-бронирование номеров отеля Ziyorat Luxury в Фергане: без оплаты и регистрации, подтверждение сразу. || Book a room at Ziyorat Luxury in Fergana online: no payment, no account, instant confirmation. || Fargʻonadagi Ziyorat Luxury mehmonxonasida onlayn xona bron qilish: toʻlovsiz, roʻyxatdan oʻtmasdan, darhol tasdiq.]]
+body: page-book
+script: booking.js
+---
+<section class="phero phero--slim">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">[[Главная || Home || Bosh sahifa]]</a><svg><use href="#star"/></svg><a href="rooms.html">[[Номера || Rooms || Xonalar]]</a><svg><use href="#star"/></svg><span>[[Бронирование || Booking || Bron qilish]]</span></p>
+    <h1 class="h1">[[Забронировать номер || Book a room || Xona bron qilish]]</h1>
+    <p class="lead">[[Без оплаты и регистрации: выберите даты и номер, оставьте контакты — подтверждение появится сразу. || No payment and no account: pick your dates and room, leave your contacts and get your confirmation at once. || Toʻlovsiz va roʻyxatdan oʻtmasdan: sana va xonani tanlang, aloqa maʼlumotlarini qoldiring — tasdiq darhol chiqadi.]]</p>
+  </div>
+</section>
+
+<section class="sec sec--light sec--girih bk-sec">
+  <div class="wrap bk-grid">
+    <div class="bk" data-bk="room">
+      <ol class="bk__steps" aria-label="[[Шаги бронирования || Booking steps || Bron qilish bosqichlari]]">
+        <li data-dot="1"><span>1</span>[[Даты || Dates || Sanalar]]</li>
+        <li data-dot="2"><span>2</span>[[Номер || Room || Xona]]</li>
+        <li data-dot="3"><span>3</span>[[Контакты || Contacts || Aloqa]]</li>
+        <li data-dot="4"><span>4</span>[[Проверка || Review || Tekshirish]]</li>
+      </ol>
+      <p class="bk__steplabel" data-steplabel></p>
+      <div class="bk__status" role="status" aria-live="polite" data-status hidden></div>
+
+      <form class="bk__panel" data-step="1" novalidate>
+        <h2 class="h3">[[Когда вы приедете? || When are you arriving? || Qachon kelasiz?]]</h2>
+        <div class="fields fields--3">
+          <div class="field"><label for="ci">[[Заезд || Check-in || Kirish]]</label><input type="date" id="ci" name="check_in" required></div>
+          <div class="field"><label for="co">[[Выезд || Check-out || Chiqish]]</label><input type="date" id="co" name="check_out" required></div>
+          <div class="field"><label for="gn">[[Гостей || Guests || Mehmonlar]]</label>
+            <select id="gn" name="guests"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5+</option></select></div>
+        </div>
+        <p class="hint" data-nights aria-live="polite"></p>
+        <div class="bk__cap" data-cap aria-live="polite"></div>
+        <div class="bk__nav"><button class="btn btn--dark" type="submit"><span>[[Показать номера || Show rooms || Xonalarni koʻrsatish]]</span></button></div>
+      </form>
+
+      <div class="bk__panel" data-step="2" hidden>
+        <h2 class="h3" tabindex="-1">[[Выберите номер || Choose a room || Xonani tanlang]]</h2>
+        <div class="bk__rooms" data-rooms></div>
+        <div class="bk__nav"><button class="btn btn--ink" type="button" data-back="1"><span>[[← Даты || ← Dates || ← Sanalar]]</span></button></div>
+      </div>
+
+      <form class="bk__panel" data-step="3" hidden novalidate>
+        <h2 class="h3" tabindex="-1">[[Ваши контакты || Your details || Maʼlumotlaringiz]]</h2>
+        <div class="fields">
+          <div class="field field--wide"><label for="nm">[[Имя и фамилия || Full name || Ism va familiya]] <i>*</i></label><input id="nm" name="name" autocomplete="name" required maxlength="120"></div>
+          <div class="field"><label for="ph">[[Телефон || Phone || Telefon]]</label><input id="ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+998" maxlength="25"></div>
+          <div class="field"><label for="em">E-mail</label><input id="em" name="email" type="email" autocomplete="email" maxlength="160"></div>
+          <div class="field field--wide"><label for="nt">[[Пожелания (необязательно) || Requests (optional) || Istaklar (ixtiyoriy)]]</label><textarea id="nt" name="notes" rows="3" maxlength="1000"></textarea></div>
+        </div>
+        <p class="hint">[[Телефон или e-mail — хотя бы одно: по нему мы свяжемся с вами. || A phone number or e-mail, at least one: we will use it to reach you. || Telefon yoki e-mail — kamida bittasi: shu orqali siz bilan bogʻlanamiz.]]</p>
+        <div class="bk__nav"><button class="btn btn--ink" type="button" data-back="2"><span>[[← Номер || ← Room || ← Xona]]</span></button><button class="btn btn--dark" type="submit"><span>[[Проверить бронь || Review booking || Bronni tekshirish]]</span></button></div>
+      </form>
+
+      <div class="bk__panel" data-step="4" hidden>
+        <h2 class="h3" tabindex="-1">[[Проверьте бронь || Review your booking || Bronni tekshiring]]</h2>
+        <dl class="bk__review" data-review></dl>
+        <div class="bk__policy" data-policy></div>
+        <label class="check"><input type="checkbox" data-agree> <span>[[Я прочитал(а) правила бронирования || I have read the booking rules || Bron qoidalarini oʻqidim]]</span></label>
+        <div class="bk__nav"><button class="btn btn--ink" type="button" data-back="3"><span>[[← Контакты || ← Details || ← Maʼlumotlar]]</span></button><button class="btn btn--gold" type="button" data-confirm><svg class="btn__icon"><use href="#i-check"/></svg><span>[[Подтвердить бронь || Confirm booking || Bronni tasdiqlash]]</span></button></div>
+      </div>
+
+      <div class="bk__panel bk__done" data-step="5" hidden></div>
+    </div>
+
+    <aside class="bk-aside">
+      <svg class="bk-aside__orn" aria-hidden="true"><use href="#suzani"/></svg>
+      <h2 class="h4">[[Удобнее по телефону? || Prefer the phone? || Telefon orqali qulayroqmi?]]</h2>
+      <p>[[Ресепшн на связи круглосуточно: подберём номер и ответим на вопросы. || Reception is available around the clock to help you choose and answer questions. || Resepshn kecha-kunduz aloqada: xona tanlashga yordam beramiz va savollarga javob beramiz.]]</p>
+      <a class="bk-aside__phone" href="tel:+998906338900">+998 90 633 89 00</a>
+      <ul class="bk-aside__list">
+        <li><svg><use href="#i-check"/></svg>[[Без оплаты на сайте || No online payment || Saytda toʻlovsiz]]</li>
+        <li><svg><use href="#i-check"/></svg>[[Без регистрации || No account needed || Roʻyxatdan oʻtmasdan]]</li>
+        <li><svg><use href="#i-check"/></svg>[[Изменение и отмена по личной ссылке || Change or cancel with your private link || Shaxsiy havola orqali oʻzgartirish va bekor qilish]]</li>
+      </ul>
+      <a class="link" href="my-booking.html">[[Уже бронировали? Моя бронь || Booked already? My booking || Bron qilganmisiz? Mening bronim]] <svg><use href="#i-arrow"/></svg></a>
+    </aside>
+  </div>
+</section>
+{{> bk-i18n}}

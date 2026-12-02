@@ -1,0 +1,81 @@
+title: [[Записаться в спа — Ziyorat Luxury, Фергана || Book a spa treatment — Ziyorat Luxury, Fergana || Spaga yozilish — Ziyorat Luxury, Fargʻona]]
+desc: [[Онлайн-запись на массаж, хаммам и спа-программы в Ziyorat Luxury: для гостей отеля и гостей города, без оплаты. || Book a massage, hammam ritual or spa programme at Ziyorat Luxury online: for hotel guests and day visitors, no payment. || Ziyorat Luxury’da massaj, hammom va spa-dasturlarga onlayn yozilish: mehmonxona va shahar mehmonlari uchun, toʻlovsiz.]]
+body: page-book
+script: booking.js
+---
+<section class="phero phero--slim">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">[[Главная || Home || Bosh sahifa]]</a><svg><use href="#star"/></svg><a href="spa.html">[[Спа || Spa || Spa]]</a><svg><use href="#star"/></svg><span>[[Запись || Booking || Yozilish]]</span></p>
+    <h1 class="h1">[[Записаться в спа || Book a spa treatment || Spaga yozilish]]</h1>
+    <p class="lead">[[Для гостей отеля и гостей города. Мы показываем только то время, когда свободны мастер и кабинет. || For hotel guests and day visitors. We only show times when a therapist and a treatment room are free. || Mehmonxona va shahar mehmonlari uchun. Faqat usta va xona boʻsh boʻlgan vaqtni koʻrsatamiz.]]</p>
+  </div>
+</section>
+
+<section class="sec sec--light sec--girih bk-sec">
+  <div class="wrap bk-grid">
+    <div class="bk" data-bk="spa">
+      <ol class="bk__steps" aria-label="[[Шаги записи || Booking steps || Yozilish bosqichlari]]">
+        <li data-dot="1"><span>1</span>[[Процедура || Treatment || Muolaja]]</li>
+        <li data-dot="2"><span>2</span>[[Время || Time || Vaqt]]</li>
+        <li data-dot="3"><span>3</span>[[Контакты || Contacts || Aloqa]]</li>
+        <li data-dot="4"><span>4</span>[[Проверка || Review || Tekshirish]]</li>
+      </ol>
+      <p class="bk__steplabel" data-steplabel></p>
+      <div class="bk__status" role="status" aria-live="polite" data-status hidden></div>
+
+      <form class="bk__panel" data-step="1" novalidate>
+        <h2 class="h3">[[Что вы хотите? || What would you like? || Nima xohlaysiz?]]</h2>
+        <div class="field field--wide"><label for="tr">[[Процедура || Treatment || Muolaja]]</label><select id="tr" name="treatment" required></select></div>
+        <div class="bk__treat" data-treat aria-live="polite"></div>
+        <div class="bk__nav"><button class="btn btn--dark" type="submit"><span>[[Выбрать время || Choose a time || Vaqtni tanlash]]</span></button></div>
+      </form>
+
+      <form class="bk__panel" data-step="2" hidden novalidate>
+        <h2 class="h3" tabindex="-1">[[Когда вам удобно? || When suits you? || Qachon qulay?]]</h2>
+        <div class="fields fields--3">
+          <div class="field"><label for="sd">[[Дата || Date || Sana]]</label><input type="date" id="sd" name="date" required></div>
+        </div>
+        <p class="hint"><svg class="hint__i"><use href="#i-clock"/></svg><span data-tz></span></p>
+        <div class="bk__slots" data-slots role="group" aria-label="[[Свободное время || Free times || Boʻsh vaqt]]"></div>
+        <div class="bk__nav"><button class="btn btn--ink" type="button" data-back="1"><span>[[← Процедура || ← Treatment || ← Muolaja]]</span></button><button class="btn btn--dark" type="submit"><span>[[Дальше || Next || Keyingi]]</span></button></div>
+      </form>
+
+      <form class="bk__panel" data-step="3" hidden novalidate>
+        <h2 class="h3" tabindex="-1">[[Ваши контакты || Your details || Maʼlumotlaringiz]]</h2>
+        <div class="fields">
+          <div class="field field--wide"><label for="nm">[[Имя и фамилия || Full name || Ism va familiya]] <i>*</i></label><input id="nm" name="name" autocomplete="name" required maxlength="120"></div>
+          <div class="field"><label for="ph">[[Телефон || Phone || Telefon]]</label><input id="ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+998" maxlength="25"></div>
+          <div class="field"><label for="em">E-mail</label><input id="em" name="email" type="email" autocomplete="email" maxlength="160"></div>
+          <div class="field field--wide"><label for="sh">[[Живёте в отеле? Номер брони (необязательно) || Staying at the hotel? Booking reference (optional) || Mehmonxonada yashaysizmi? Bron raqami (ixtiyoriy)]]</label><input id="sh" name="stay_hint" maxlength="40" placeholder="ZR-…"></div>
+          <div class="field field--wide"><label for="nt">[[Пожелания (необязательно) || Requests (optional) || Istaklar (ixtiyoriy)]]</label><textarea id="nt" name="notes" rows="3" maxlength="1000"></textarea></div>
+        </div>
+        <p class="hint">[[Гостям города бронь отеля не нужна. Телефон или e-mail — хотя бы одно. || Day visitors do not need a hotel booking. A phone number or e-mail, at least one. || Shahar mehmonlariga mehmonxona broni kerak emas. Telefon yoki e-mail — kamida bittasi.]]</p>
+        <div class="bk__nav"><button class="btn btn--ink" type="button" data-back="2"><span>[[← Время || ← Time || ← Vaqt]]</span></button><button class="btn btn--dark" type="submit"><span>[[Проверить запись || Review booking || Yozuvni tekshirish]]</span></button></div>
+      </form>
+
+      <div class="bk__panel" data-step="4" hidden>
+        <h2 class="h3" tabindex="-1">[[Проверьте запись || Review your booking || Yozuvni tekshiring]]</h2>
+        <dl class="bk__review" data-review></dl>
+        <div class="bk__policy" data-policy></div>
+        <label class="check"><input type="checkbox" data-agree> <span>[[Я прочитал(а) правила записи || I have read the booking rules || Yozilish qoidalarini oʻqidim]]</span></label>
+        <div class="bk__nav"><button class="btn btn--ink" type="button" data-back="3"><span>[[← Контакты || ← Details || ← Maʼlumotlar]]</span></button><button class="btn btn--gold" type="button" data-confirm><svg class="btn__icon"><use href="#i-check"/></svg><span>[[Подтвердить запись || Confirm booking || Yozuvni tasdiqlash]]</span></button></div>
+      </div>
+
+      <div class="bk__panel bk__done" data-step="5" hidden></div>
+    </div>
+
+    <aside class="bk-aside">
+      <svg class="bk-aside__orn" aria-hidden="true"><use href="#suzani"/></svg>
+      <h2 class="h4">[[Нужен совет? || Need advice? || Maslahat kerakmi?]]</h2>
+      <p>[[Не знаете, что выбрать — хаммам, массаж или программу? Позвоните, и мы подскажем. || Not sure whether to choose the hammam, a massage or a programme? Call and we will help. || Hammom, massaj yoki dastur — nimani tanlashni bilmaysizmi? Qoʻngʻiroq qiling, maslahat beramiz.]]</p>
+      <a class="bk-aside__phone" href="tel:+998906338900">+998 90 633 89 00</a>
+      <ul class="bk-aside__list">
+        <li><svg><use href="#i-check"/></svg>[[Для гостей отеля и гостей города || For hotel guests and day visitors || Mehmonxona va shahar mehmonlari uchun]]</li>
+        <li><svg><use href="#i-check"/></svg>[[Без оплаты на сайте || No online payment || Saytda toʻlovsiz]]</li>
+        <li><svg><use href="#i-check"/></svg>[[Перенос и отмена по личной ссылке || Move or cancel with your private link || Shaxsiy havola orqali koʻchirish va bekor qilish]]</li>
+      </ul>
+      <a class="link" href="spa.html#spa-menu">[[Спа-меню целиком || The full spa menu || Toʻliq spa menyu]] <svg><use href="#i-arrow"/></svg></a>
+    </aside>
+  </div>
+</section>
+{{> bk-i18n}}

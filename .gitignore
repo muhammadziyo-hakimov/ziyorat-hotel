@@ -1,0 +1,13 @@
+# databases, demo passwords and guest passport scans: never on GitHub
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+# local tool folders
+.claude/settings.local.json
+.codegraph/
+.playwright-mcp/
+__pycache__/
+node_modules/
+*.log

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<meta name="theme-color" content="#13241B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{desc}}">
+<meta property="og:image" content="{{site}}assets/img/w-hammam.webp">
+<link rel="canonical" href="{{site}}{{path}}">
+<link rel="alternate" hreflang="ru" href="{{site}}{{page}}">
+<link rel="alternate" hreflang="en" href="{{site}}en/{{page}}">
+<link rel="alternate" hreflang="uz" href="{{site}}uz/{{page}}">
+<link rel="icon" href="{{root}}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&family=Prata&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{root}}assets/vendor/lenis.css">
+<link rel="stylesheet" href="{{root}}assets/css/style.css">
+<script src="{{root}}assets/js/head.js"></script>
+</head>
+<body class="{{body}}">
+{{> sprite}}
+{{> gate}}
+<div class="veil" aria-hidden="true"><svg class="veil__star"><use href="#star-o"/></svg></div>
+<div class="progress" aria-hidden="true"><span></span></div>
+<div class="cursor" aria-hidden="true"><svg class="cursor__star"><use href="#star"/></svg><span class="cursor__label"></span></div>
+<a class="skip" href="#main">[[Перейти к содержанию || Skip to content || Asosiy qismga oʻtish]]</a>
+{{> header}}
+{{> menu}}
+<main id="main">
+{{content}}
+</main>
+{{> footer}}
+{{> mbar}}
+<a class="fab" href="tel:+998906338900" aria-label="[[Позвонить в отель || Call the hotel || Mehmonxonaga qoʻngʻiroq qilish]]"><svg><use href="#i-phone"/></svg></a>
+<div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="[[Просмотр фото || Photo viewer || Suratlarni koʻrish]]">
+  <div class="lightbox__stage"></div>
+  <p class="lightbox__caption"></p>
+  <span class="lightbox__count"></span>
+  <button class="lightbox__close" type="button" aria-label="[[Закрыть || Close || Yopish]]"><svg><use href="#i-close"/></svg></button>
+  <button class="lightbox__nav lightbox__prev" type="button" aria-label="[[Предыдущее || Previous || Oldingisi]]"><svg><use href="#i-prev"/></svg></button>
+  <button class="lightbox__nav lightbox__next" type="button" aria-label="[[Следующее || Next || Keyingisi]]"><svg><use href="#i-next"/></svg></button>
+</div>
+<script src="{{root}}assets/vendor/gsap.min.js" defer></script>
+<script src="{{root}}assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="{{root}}assets/vendor/SplitText.min.js" defer></script>
+<script src="{{root}}assets/vendor/lenis.min.js" defer></script>
+<script src="{{root}}assets/js/main.js" defer></script>
+{{script}}
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "D:/Hotel Websites/Ziyorat #1/server/app.py",
+        "--db",
+        "D:/Hotel Websites/Ziyorat #1/data/demo.db"
+      ],
+      "port": 8765
+    }
+  ]
+}
