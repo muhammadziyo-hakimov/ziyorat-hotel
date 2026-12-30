@@ -146,7 +146,7 @@
     // headings: lines rise out of a mask
     $$('[data-split]').forEach(el => {
       if (!Split) return;
-      Split.create(el, { type: 'lines', mask: 'lines', linesClass: 'split-line', autoSplit: true, onSplit(self) {
+      Split.create(el, { type: 'lines', mask: 'lines', linesClass: 'split-line', autoSplit: true, reduceWhiteSpace: false, wordDelimiter: ' ', onSplit(self) {
         const tw = G.from(self.lines, { yPercent: 115, duration: 1.25, ease: 'expo.out', stagger: 0.09, paused: true });
         onEnter(el, () => tw.play());
         return tw;
@@ -199,7 +199,8 @@
       G.to(s.words, { opacity: 1, stagger: 0.08, ease: 'none', scrollTrigger: { trigger: el, start: 'top 78%', end: 'bottom 50%', scrub: true } });
     });
     // next-page teaser image drifts
-    $$('.next img').forEach(im => G.fromTo(im, { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: im.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
+    // (scaled up, so the drift never shows a strip of background)
+    $$('.next img').forEach(im => G.fromTo(im, { yPercent: -8, scale: 1.2 }, { yPercent: 8, scale: 1.2, ease: 'none', scrollTrigger: { trigger: im.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
     window.addEventListener('load', () => ST.refresh());
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ST.refresh());
   }
@@ -417,6 +418,7 @@
       main.forEach((im, j) => { im.style.opacity = i === j ? 1 : 0; im.style.transform = i === j ? 'scale(1.04)' : 'scale(1)'; });
       thumbs.forEach((x, j) => x.setAttribute('aria-pressed', String(i === j)));
       $('.room__main', room).dataset.i = i;
+      const row = t.parentElement; row.scrollTo({ left: t.offsetLeft - row.offsetLeft - (row.clientWidth - t.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });  // the chosen one never stays half hidden
     }));
     const opener = $('.room__main', room);
     opener.addEventListener('click', () => { const links = $$('[data-lb]', room); const it = links[+(opener.dataset.i || 0)]; if (it) openLb(it); });

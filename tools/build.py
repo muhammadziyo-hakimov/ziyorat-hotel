@@ -82,6 +82,15 @@ def two_widths(html):
     return PORTRAIT_RE.sub(rep, html)
 
 
+# Russian headings: a short word (с, в, и, на…) never hangs alone at the end of a line
+HEADING_RE = re.compile(r'<h[1-3][ >].*?</h[1-3]>', re.S)
+SHORT_RE = re.compile(r'(?<![\w<&/-])(в|во|с|со|к|ко|о|об|и|а|у|на|по|из|от|до|за|не|для|или) (?=[\w«])', re.I)
+
+
+def keep_short_words(html):
+    return HEADING_RE.sub(lambda m: SHORT_RE.sub('\\1\u00a0', m.group(0)), html)
+
+
 def check_links(html, out_path):
     base = os.path.dirname(out_path)
     missing = []
@@ -134,6 +143,8 @@ def build():
                 if bad in html:
                     raise SystemExit(f'{lang}/{page_file}: placeholder "{bad}" must not be published')
             html = two_widths(versioned(html))
+            if lang == 'ru':
+                html = keep_short_words(html)
             out = os.path.join(ROOT, prefix, page_file)
             os.makedirs(os.path.dirname(out), exist_ok=True)
             with open(out, 'w', encoding='utf-8', newline='\n') as f:

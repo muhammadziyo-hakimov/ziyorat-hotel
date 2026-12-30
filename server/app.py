@@ -227,6 +227,11 @@ class Handler(BaseHTTPRequestHandler):
             conn.close()
 
 
+class Server(ThreadingHTTPServer):
+    daemon_threads = True
+    request_queue_size = 128  # a page asks for many photos at once; the default 5 drops some of them
+
+
 def main():
     ap = argparse.ArgumentParser(description='Ziyorat web server')
     ap.add_argument('--host', default='127.0.0.1')
@@ -242,8 +247,7 @@ def main():
     if not store.q1(conn, 'SELECT 1 FROM room_types LIMIT 1'):
         print('The database is empty. Run:  python server/manage.py init   (see README.md)')
     conn.close()
-    srv = ThreadingHTTPServer((a.host, a.port), Handler)
-    srv.daemon_threads = True
+    srv = Server((a.host, a.port), Handler)
     print(f'Ziyorat server: http://{"127.0.0.1" if a.host == "0.0.0.0" else a.host}:{a.port}/   staff panel: /admin/', flush=True)
     try:
         srv.serve_forever()

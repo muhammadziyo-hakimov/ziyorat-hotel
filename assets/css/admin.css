@@ -27,7 +27,7 @@ p{margin:0 0 .8em}
 .brand svg{width:34px;height:34px;color:var(--gold)}
 .nav h2{font-family:var(--sans);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-l);margin:18px 10px 6px}
 .nav a{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:9px;color:#DCE3DA;text-decoration:none;font-size:.93rem}
-.nav a:hover{background:rgba(241,237,227,.07);color:#fff}
+@media (hover:hover) and (pointer:fine){.nav a:hover{background:rgba(241,237,227,.07);color:#fff}}
 .nav a[aria-current]{background:var(--gold);color:var(--g950);font-weight:500}
 .nav a .n{font-size:.75rem;background:var(--red);color:#fff;border-radius:99px;padding:0 7px;line-height:1.6}
 .who{margin:22px 8px 0;padding-top:16px;border-top:1px solid rgba(210,182,119,.2);font-size:.85rem;color:#AAB6AB}
@@ -75,12 +75,12 @@ td .acts{display:flex;flex-wrap:wrap;gap:6px}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-size:.88rem;font-weight:500;text-decoration:none;white-space:nowrap}
-.btn:hover{border-color:var(--g700)}
+@media (hover:hover) and (pointer:fine){.btn:hover{border-color:var(--g700)}}
 .btn-p{background:var(--g700);border-color:var(--g700);color:var(--ivory)}
-.btn-p:hover{background:var(--g800)}
+@media (hover:hover) and (pointer:fine){.btn-p:hover{background:var(--g800)}}
 .btn-g{background:var(--gold);border-color:var(--gold);color:var(--g950)}
 .btn-d{color:var(--no);border-color:rgba(140,47,43,.35)}
-.btn-d:hover{background:var(--no-bg);border-color:var(--red)}
+@media (hover:hover) and (pointer:fine){.btn-d:hover{background:var(--no-bg);border-color:var(--red)}}
 .btn-s{min-height:30px;padding:0 10px;font-size:.82rem}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .side .btn{background:transparent;color:var(--ivory);border-color:rgba(210,182,119,.35)}
@@ -195,3 +195,6 @@ dialog::backdrop{background:rgba(14,27,21,.55)}
 .photo-pair__none{display:grid;place-items:center;font-size:.85rem;opacity:.7}
 .photo-pair__item figcaption{font-size:.82rem;overflow-wrap:anywhere}
 .photo-note{margin:0;font-size:.9rem}
+html{-webkit-tap-highlight-color:transparent}
+button,.btn{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+@media (hover:none),(pointer:coarse){.btn:active,.nav a:active,button:active{opacity:.7}}

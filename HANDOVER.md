@@ -172,3 +172,10 @@ All testing used throw-away databases with fictitious guests and clearly marked 
 - **Old pictures:** the ones no longer used are still in `assets/img/`.
 - **Fixed on the way:** picture groups cut off at the right edge on phones, buttons stuck to the text above, the map card cut by the arch, one gallery photo that opened small, and nine menu pictures that every page downloaded even on phones.
 - **Phone loading after the change** (same test as the table above): fully loaded in 10.5 s home, 4.1 s rooms, 5.6 s spa, 3.9 s pools, 2.5 s both booking pages. Total KB: 1797, 714, 1015, 681, 368. Phones with very sharp screens take larger pictures (rooms about 0.9 MB at the start, 2 MB after scrolling to the end).
+
+## Phone taps and the online demo (30 December 2026)
+- **Taps:** the blue Android tap box is gone, hover effects now work for a mouse only, and a finger gets a short press effect. The chosen room thumbnail is no longer cut and moves into view.
+- **Photos:** no strip of background shows under the wide photos and the "next page" photo while scrolling. The opened photo has a solid dark backdrop.
+- **Headings (Russian):** short words such as "с" no longer hang at the end of a line (`keep_short_words` in `tools/build.py`).
+- **Online demo:** `python tools/deploy_aws.py` publishes a copy with made-up data, a "demo" label and no search indexing. It needs `aws login`. The staff passwords of the demo stay in `data/`.
+- **Not checked:** iPhone and Safari. Taps were tested in Chrome with an emulated finger.
