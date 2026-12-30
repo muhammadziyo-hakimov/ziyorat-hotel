@@ -32,7 +32,7 @@ for name, src in PHOTOS.items():
     im = ImageOps.exif_transpose(Image.open(tmp)).convert('RGB')
     big = im.copy(); big.thumbnail((1400, 1400), Image.LANCZOS)
     big.save(f'{OUT}/{name}.webp', 'WEBP', quality=84, method=6)
-    small = im.copy(); small.thumbnail((640, 640), Image.LANCZOS)
+    small = im.copy(); small.thumbnail((640, 2000), Image.LANCZOS)
     small.save(f'{OUT}/{name}-s.webp', 'WEBP', quality=80, method=6)
     os.remove(tmp)
 print('enhanced', len(PHOTOS))

@@ -162,3 +162,13 @@ All testing used throw-away databases with fictitious guests and clearly marked 
 - **Booking controls:** usable on every page once it is ready.
 - **Where the bytes go:** images are 70–85 % of the bytes. If speed needs work, start with the photos on the home, rooms and spa pages (smaller phone versions, later loading below the first screen).
 - **Hero video:** not counted. It streams after the page has loaded.
+
+## New photos (30 December 2026)
+
+- **What changed:** the photos on all pages, in the menu, in online booking and in link previews come from the new professional shoot. The originals are not in the project.
+- **Room categories were mixed up before:** the old "Deluxe King" pictures showed the Suite and the old "Suite" pictures showed the Apartments. Photos now follow the hotel's own folder names. The King and Suite descriptions were rewritten to match in RU, EN and UZ. **The hotel should confirm this wording.**
+- **Apartments:** shown in the gallery and in the bathroom section only. They cannot be booked online: there is no price or room count for them yet.
+- **Databases:** `data/demo.db` and `data/share.db` got the new room photos and texts. Copies from before: `data/*-before-photos.db`.
+- **Old pictures:** the ones no longer used are still in `assets/img/`.
+- **Fixed on the way:** picture groups cut off at the right edge on phones, buttons stuck to the text above, the map card cut by the arch, one gallery photo that opened small, and nine menu pictures that every page downloaded even on phones.
+- **Phone loading after the change** (same test as the table above): fully loaded in 10.5 s home, 4.1 s rooms, 5.6 s spa, 3.9 s pools, 2.5 s both booking pages. Total KB: 1797, 714, 1015, 681, 368. Phones with very sharp screens take larger pictures (rooms about 0.9 MB at the start, 2 MB after scrolling to the end).

@@ -68,6 +68,20 @@ def versioned(html):
     return VER_RE.sub(add, html)
 
 
+# Arch photos exist in two widths: the browser takes the one its screen needs. Lazy photos use their real frame width
+# (sizes="auto"; browsers without it use the rest of the list); a small frame that loads at once needs its own sizes="…".
+PORTRAIT_RE = re.compile(r'<img src="((?:\.\./)?assets/img/[\w-]+)-p\.webp"([^>]*)>')
+
+
+def two_widths(html):
+    def rep(m):
+        base, rest = m.groups()
+        auto = 'auto, ' if 'loading="lazy"' in rest else ''
+        sizes = '' if ' sizes="' in rest else f' sizes="{auto}(max-width: 900px) 90vw, 42vw"'
+        return f'<img src="{base}-p.webp" srcset="{base}-ps.webp 600w, {base}-p.webp 1200w"{sizes}{rest}>'
+    return PORTRAIT_RE.sub(rep, html)
+
+
 def check_links(html, out_path):
     base = os.path.dirname(out_path)
     missing = []
@@ -119,7 +133,7 @@ def build():
             for bad in ('000 000', '__:__', '__ м', ': __ ', '__ – __'):
                 if bad in html:
                     raise SystemExit(f'{lang}/{page_file}: placeholder "{bad}" must not be published')
-            html = versioned(html)
+            html = two_widths(versioned(html))
             out = os.path.join(ROOT, prefix, page_file)
             os.makedirs(os.path.dirname(out), exist_ok=True)
             with open(out, 'w', encoding='utf-8', newline='\n') as f:

@@ -101,12 +101,20 @@
 
   /* ---------- Full-screen menu ---------- */
   const menu = $('#menu'), toggle = $('[data-menu-toggle]');
+  // the section pictures load when the menu first opens, and never on phones, where they are not shown
+  let previews = false;
+  function loadPreviews() {
+    if (previews || !$('.menu__arch', menu).offsetParent) return;
+    previews = true;
+    $$('[data-img]', menu).forEach(a => { new Image().src = a.dataset.img; });
+  }
   function setMenu(open) {
     toggle.setAttribute('aria-expanded', String(open));
     if (toggle.dataset.open) toggle.setAttribute('aria-label', open ? toggle.dataset.close : toggle.dataset.open);
     root.classList.toggle('menu-open', open);
     if (open) {
       menu.hidden = false;
+      loadPreviews();
       requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add('is-open')));
       if (lenis) lenis.stop();
       document.body.style.overflow = 'hidden';
@@ -123,7 +131,6 @@
     $$('.menu__nav a', menu).forEach((a, i) => { a.firstElementChild.style.transitionDelay = (0.25 + i * 0.045) + 's'; });
     const prev = $('.menu__arch img', menu);
     $$('[data-img]', menu).forEach(a => {
-      const im = new Image(); im.src = a.dataset.img;
       a.addEventListener('mouseenter', () => { prev.style.opacity = 0; setTimeout(() => { prev.src = a.dataset.img; prev.style.opacity = 1; }, 160); });
     });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { setMenu(false); toggle.focus(); } });
@@ -406,6 +413,7 @@
     const main = $$('.room__main img', room), thumbs = $$('.room__thumbs button', room), tl = ($('.room__thumbs', room) || {}).dataset;
     if (tl && tl.label) thumbs.forEach((t, i) => t.setAttribute('aria-label', tl.label.replace('{n}', i + 1).replace('{t}', thumbs.length)));
     thumbs.forEach((t, i) => t.addEventListener('click', () => {
+      main[i].sizes = '(max-width: 900px) 90vw, 42vw';  // hidden photos wait in the small size; the sharp one loads when chosen
       main.forEach((im, j) => { im.style.opacity = i === j ? 1 : 0; im.style.transform = i === j ? 'scale(1.04)' : 'scale(1)'; });
       thumbs.forEach((x, j) => x.setAttribute('aria-pressed', String(i === j)));
       $('.room__main', room).dataset.i = i;

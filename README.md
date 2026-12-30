@@ -108,7 +108,8 @@ node tools/phone-load.mjs     # phone loading on slow 4G with a 4x slower CPU (B
 - `tools/make_media.py`: facility videos and 4K stills. `videos v-pool` rebuilds one clip; `posters` remakes every video still from its own first frame. Clips are trimmed automatically so a loop never flashes a frame of the next scene.
 - `tools/sweep.mjs <outdir> <width> <height>`: screen-by-screen screenshots of every page, for design reviews.
 - `tools/day-check.mjs [width height]` and `tools/hero-check.mjs width height [mobile]`: design regression checks for the home page ("Один день" captions fit on screen; hero text stays clear of the arch; header controls share one height).
-- `tools/enhance_photos.py`: cleaned-up, colour-graded room and food photos.
+- `tools/make_photos.py [name …]`: the December 2026 professional photos. It reads the folders next to the project (`Deluxe`, `Twin`, `Lux`, `Appartament`, `Spa`, `Restorant`, `Konferens`, `Fasad`, `Basseyn`) and never changes them. Each photo gets four files: `NAME.webp` (full screen), `NAME-s.webp` (gallery), `NAME-p.webp` and `NAME-ps.webp` (upright, for the arches). In a page use `NAME-p.webp`: the build adds the small version for phones by itself. After re-making a photo give it a new name, because browsers keep pictures for an hour.
+- `tools/enhance_photos.py`: older room and food photos. Only the romantic-setup, breakfast and a few "people" pictures are still in use.
 - `tools/check_page.mjs`: opens a page in headless Chrome, scrolls it like a visitor and reports problems.
 
 Libraries in `assets/vendor/`: GSAP 3.15 (free "no charge" licence) and Lenis 1.3 (MIT).
